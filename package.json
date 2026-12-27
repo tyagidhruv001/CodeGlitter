@@ -1,0 +1,85 @@
+{
+    "name": "codeglitter",
+    "displayName": "CodeGlitter",
+    "description": "Simple persistent orange code highlighter",
+    "version": "1.0.0",
+    "publisher": "dhruv-tyagi",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        }
+    },
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "test": "tsc -p ./ && node --test out/test/*.test.js"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.7.0"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "codeglitter.highlightSelection",
+                "title": "CodeGlitter: Highlight Selected Lines"
+            },
+            {
+                "command": "codeglitter.removeFileHighlights",
+                "title": "CodeGlitter: Clear Highlights in Current File"
+            },
+            {
+                "command": "codeglitter.openConfig",
+                "title": "CodeGlitter: Open Highlights File"
+            },
+            {
+                "command": "codeglitter.refresh",
+                "title": "CodeGlitter: Refresh Highlights"
+            },
+            {
+                "command": "codeglitter.clear",
+                "title": "CodeGlitter: Clear All Highlights"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "codeglitter.highlightSelection",
+                    "group": "codeglitter@1",
+                    "when": "editorTextFocus"
+                },
+                {
+                    "command": "codeglitter.removeFileHighlights",
+                    "group": "codeglitter@2",
+                    "when": "editorTextFocus"
+                }
+            ]
+        },
+        "colors": [
+            {
+                "id": "codeglitter.highlightForeground",
+                "description": "Color for CodeGlitter highlighted files and folders in Explorer",
+                "defaults": {
+                    "dark": "#ff9e2c",
+                    "light": "#d97706",
+                    "highContrast": "#ff9e2c",
+                    "highContrastLight": "#b45309"
+                }
+            }
+        ]
+    },
+    "keywords": [],
+    "author": "Dhruv Tyagi",
+    "license": "ISC"
+}
